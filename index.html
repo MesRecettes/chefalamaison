@@ -129,16 +129,12 @@
         padding: 1px 7px;
         margin-left: 4px;
       }
-
-      /* NAV DIVIDER */
       .nav-divider {
         width: 1px;
         height: 22px;
         background: var(--border);
         margin: 0 2px;
       }
-
-      /* COMPACT ADD BUTTON */
       .add-recipe-nav-btn {
         display: flex;
         align-items: center;
@@ -185,8 +181,6 @@
       .add-recipe-nav-btn:hover .add-tooltip {
         opacity: 1;
       }
-
-      /* ICON BUTTON — user auth & theme */
       .icon-btn {
         display: flex;
         align-items: center;
@@ -206,73 +200,65 @@
         border-color: #ff6b00;
         background: rgba(255, 107, 0, 0.06);
       }
-      .icon-btn.logged-in {
-        background: #fff3e8;
-        border-color: #ff6b00;
-      }
-      .icon-btn .icon-tooltip {
-        position: absolute;
-        bottom: -34px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: #1a1a1a;
-        color: #fff;
-        font-size: 11px;
-        font-weight: 700;
-        padding: 4px 9px;
-        border-radius: 6px;
-        white-space: nowrap;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.2s;
-        z-index: 10;
-      }
-      .icon-btn:hover .icon-tooltip {
-        opacity: 1;
-      }
-      .user-avatar-mini {
-        width: 22px;
-        height: 22px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #ff6b00, #ff9d00);
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 10px;
-        font-weight: 900;
-      }
 
-      /* Keep old user-auth-btn for JS compat but override visually */
+      /* ── USER AUTH BTN ── */
       .user-auth-btn {
         display: flex;
         align-items: center;
-        justify-content: center;
-        width: 38px;
-        height: 38px;
-        border-radius: 10px;
+        gap: 7px;
         background: var(--filter-bg);
         border: 1.5px solid var(--border);
-        cursor: pointer;
-        font-size: 18px;
-        transition: all 0.2s;
-        position: relative;
-        flex-shrink: 0;
+        border-radius: 10px;
+        padding: 7px 14px;
+        font-size: 13px;
+        font-weight: 700;
         font-family: "Nunito", sans-serif;
+        color: var(--text2);
+        cursor: pointer;
+        transition: all 0.2s;
       }
       .user-auth-btn:hover {
         border-color: #ff6b00;
-        background: rgba(255, 107, 0, 0.06);
+        color: #ff6b00;
       }
       .user-auth-btn.logged-in {
         background: #fff3e8;
         border-color: #ff6b00;
+        color: #ff6b00;
       }
       #user-auth-label {
         display: none;
       }
 
-      /* Theme toggle — icon only */
+      /* ── USER LOGOUT BTN (NEW) ── */
+      .user-logout-btn {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 7px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: "Nunito", sans-serif;
+        color: var(--text3);
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .user-logout-btn:hover {
+        border-color: #ef4444;
+        color: #ef4444;
+        background: #fef2f2;
+      }
+      [data-theme="dark"] .user-logout-btn:hover {
+        background: #3a0a0a;
+      }
+      .user-logout-btn.visible {
+        display: flex;
+      }
+
       .theme-toggle {
         display: flex;
         align-items: center;
@@ -437,6 +423,35 @@
       .footer-admin-btn.admin-mode:hover {
         background: #4a1010;
       }
+
+      /* ── ADMIN LOGOUT IN FOOTER (NEW) ── */
+      .footer-admin-logout-btn {
+        display: none;
+        width: 100%;
+        margin-top: 8px;
+        padding: 10px;
+        background: transparent;
+        border: 1.5px solid #444;
+        border-radius: 10px;
+        color: #888;
+        font-weight: 700;
+        font-size: 12px;
+        font-family: "Nunito", sans-serif;
+        cursor: pointer;
+        transition: all 0.2s;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .footer-admin-logout-btn:hover {
+        border-color: #ef4444;
+        color: #f87171;
+        background: #2a0a0a;
+      }
+      .footer-admin-logout-btn.visible {
+        display: flex;
+      }
+
       .footer-admin-status {
         display: flex;
         align-items: center;
@@ -482,51 +497,358 @@
         display: flex;
         gap: 20px;
       }
-      @media (max-width: 900px) {
-        .footer-grid {
-          grid-template-columns: 1fr 1fr;
-          gap: 32px;
-        }
-        .site-footer {
-          padding: 40px 24px 24px;
-        }
+
+      /* ADMIN PANEL MODAL */
+      .admin-panel-modal {
+        background: var(--card);
+        border-radius: 24px;
+        width: 90%;
+        max-width: 560px;
+        padding: 40px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        animation: slideUp 0.35s ease;
+        position: relative;
       }
-      @media (max-width: 600px) {
-        .footer-grid {
-          grid-template-columns: 1fr;
-          gap: 28px;
-        }
-        .footer-bottom {
-          flex-direction: column;
-          gap: 12px;
-          text-align: center;
-        }
-      }
-      /* User auth button */
-      .user-auth-btn {
+      .admin-panel-header {
         display: flex;
         align-items: center;
-        gap: 7px;
-        background: var(--filter-bg);
+        gap: 14px;
+        margin-bottom: 28px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border2);
+      }
+      .admin-panel-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+      .admin-panel-title {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--text);
+      }
+      .admin-panel-subtitle {
+        font-size: 13px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+      .admin-badge-pill {
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 900;
+        padding: 3px 10px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-left: auto;
+      }
+      .admin-section {
+        margin-bottom: 24px;
+      }
+      .admin-section-label {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text3);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .admin-input-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .admin-input {
+        flex: 1;
+        padding: 12px 16px;
         border: 1.5px solid var(--border);
         border-radius: 10px;
-        padding: 7px 14px;
-        font-size: 13px;
-        font-weight: 700;
+        font-size: 14px;
         font-family: "Nunito", sans-serif;
+        outline: none;
+        background: var(--input-bg);
+        color: var(--text);
+        transition: border-color 0.2s;
+      }
+      .admin-input:focus {
+        border-color: #dc2626;
+      }
+      .admin-save-btn {
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-weight: 800;
+        font-size: 14px;
+        font-family: "Nunito", sans-serif;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.15s;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .admin-save-btn:hover {
+        opacity: 0.88;
+        transform: scale(1.03);
+      }
+      .admin-hero-preview {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-top: 10px;
+        display: none;
+        border: 1.5px solid var(--border);
+      }
+      .admin-current-value {
+        font-size: 12px;
+        color: var(--text3);
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .admin-current-value strong {
         color: var(--text2);
+        font-weight: 700;
+      }
+      .admin-divider {
+        height: 1px;
+        background: var(--border2);
+        margin: 20px 0;
+      }
+      .admin-logout-btn {
+        width: 100%;
+        padding: 12px;
+        background: transparent;
+        border: 1.5px solid #dc2626;
+        border-radius: 10px;
+        color: #dc2626;
+        font-weight: 800;
+        font-size: 14px;
+        font-family: "Nunito", sans-serif;
         cursor: pointer;
         transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
       }
-      .user-auth-btn:hover {
-        border-color: #ff6b00;
-        color: #ff6b00;
+      .admin-logout-btn:hover {
+        background: #fef2f2;
+        border-color: #b91c1c;
       }
-      .user-auth-btn.logged-in {
-        background: #fff3e8;
-        border-color: #ff6b00;
-        color: #ff6b00;
+      [data-theme="dark"] .admin-logout-btn:hover {
+        background: #3a0a0a;
       }
+
+      /* ADMIN PASSWORD LOGIN MODAL */
+      .admin-login-modal {
+        background: var(--card);
+        border-radius: 24px;
+        width: 90%;
+        max-width: 400px;
+        padding: 40px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        animation: slideUp 0.35s ease;
+        text-align: center;
+      }
+      .admin-lock-icon {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, #1a1a1a, #333);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin: 0 auto 20px;
+      }
+      [data-theme="dark"] .admin-lock-icon {
+        background: linear-gradient(135deg, #2a2a2a, #444);
+      }
+      .admin-login-title {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .admin-login-sub {
+        font-size: 13px;
+        color: var(--text3);
+        margin-bottom: 24px;
+        line-height: 1.5;
+      }
+      .admin-pw-input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        font-size: 15px;
+        font-family: "Nunito", sans-serif;
+        outline: none;
+        background: var(--input-bg);
+        color: var(--text);
+        text-align: center;
+        letter-spacing: 3px;
+        font-weight: 700;
+        transition: border-color 0.2s;
+        margin-bottom: 8px;
+      }
+      .admin-pw-input:focus {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+      }
+      .admin-pw-hint {
+        font-size: 12px;
+        color: var(--text3);
+        margin-bottom: 20px;
+      }
+      .admin-pw-error {
+        background: #fee2e2;
+        color: #dc2626;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 10px 16px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+        display: none;
+        animation: shake 0.3s ease;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-8px);
+        }
+        75% {
+          transform: translateX(8px);
+        }
+      }
+      .admin-pw-submit {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #1a1a1a, #333);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 800;
+        font-family: "Nunito", sans-serif;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.15s;
+        margin-bottom: 12px;
+      }
+      .admin-pw-submit:hover {
+        opacity: 0.85;
+        transform: scale(1.02);
+      }
+      .admin-pw-cancel {
+        background: none;
+        border: none;
+        color: var(--text3);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: "Nunito", sans-serif;
+        transition: color 0.2s;
+      }
+      .admin-pw-cancel:hover {
+        color: var(--text2);
+      }
+
+      /* Admin indicator in nav */
+      .admin-indicator {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        border: none;
+        font-family: "Nunito", sans-serif;
+      }
+      .admin-indicator:hover {
+        opacity: 0.88;
+      }
+      .admin-indicator.visible {
+        display: flex;
+      }
+      .admin-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+        animation: pulse-dot 1.5s infinite;
+      }
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.6;
+          transform: scale(0.8);
+        }
+      }
+
+      /* ── ADMIN LOGOUT BTN IN NAV (NEW) ── */
+      .admin-nav-logout-btn {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 1.5px solid #fca5a5;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 800;
+        font-family: "Nunito", sans-serif;
+        color: #ef4444;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .admin-nav-logout-btn:hover {
+        background: #fef2f2;
+        border-color: #dc2626;
+      }
+      [data-theme="dark"] .admin-nav-logout-btn {
+        border-color: #7f1d1d;
+        color: #f87171;
+      }
+      [data-theme="dark"] .admin-nav-logout-btn:hover {
+        background: #3a0a0a;
+      }
+      .admin-nav-logout-btn.visible {
+        display: flex;
+      }
+
       .user-avatar {
         width: 26px;
         height: 26px;
@@ -834,7 +1156,6 @@
         font-size: 13px;
         color: var(--text3);
       }
-      /* Star rating mini */
       .recipe-rating-mini {
         display: flex;
         align-items: center;
@@ -891,7 +1212,6 @@
         color: #fff;
         border-color: #ff6b00;
       }
-      /* DETAIL */
       .detail-wrap {
         max-width: 1060px;
         margin: 0 auto;
@@ -1101,7 +1421,6 @@
         line-height: 1.7;
         padding-top: 6px;
       }
-      /* RATING SECTION */
       .rating-section {
         background: var(--card);
         border-radius: 16px;
@@ -1292,7 +1611,6 @@
         margin-left: 8px;
         font-size: 13px;
       }
-      /* VIDEO */
       .video-section {
         margin: 40px 0;
       }
@@ -1379,25 +1697,6 @@
         align-items: center;
         gap: 5px;
       }
-      .video-empty-slot {
-        border: 2px dashed var(--border);
-        border-radius: 18px;
-        padding: 48px 24px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        cursor: pointer;
-        transition:
-          border-color 0.2s,
-          background 0.2s;
-        color: var(--text3);
-      }
-      .video-empty-slot:hover {
-        border-color: #ff6b00;
-        background: rgba(255, 107, 0, 0.05);
-        color: #ff6b00;
-      }
       .user-badge {
         background: #e3f2fd;
         color: #1976d2;
@@ -1458,7 +1757,6 @@
       .fadeup-3 {
         animation-delay: 0.15s;
       }
-      /* MODALS */
       .modal-overlay {
         display: none;
         position: fixed;
@@ -1752,7 +2050,6 @@
       .btn-confirm:hover {
         opacity: 0.85;
       }
-      /* AUTH MODAL */
       .auth-modal {
         background: var(--card);
         border-radius: 24px;
@@ -1837,9 +2134,95 @@
         text-transform: uppercase;
         letter-spacing: 0.5px;
       }
-      /* =============================================
-         HAMBURGER MENU (mobile)
-      ============================================= */
+
+      /* ── USER ACCOUNT MODAL (logged in state) ── */
+      .user-account-modal {
+        background: var(--card);
+        border-radius: 24px;
+        width: 90%;
+        max-width: 400px;
+        padding: 40px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        animation: slideUp 0.35s ease;
+        text-align: center;
+      }
+      .user-avatar-large {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff6b00, #ff9d00);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: 900;
+        margin: 0 auto 16px;
+        box-shadow: 0 8px 24px rgba(255, 107, 0, 0.3);
+      }
+      .user-account-name {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .user-account-email {
+        font-size: 13px;
+        color: var(--text3);
+        margin-bottom: 28px;
+      }
+      .user-account-stats {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 28px;
+        background: var(--bg);
+        border-radius: 14px;
+        padding: 16px;
+        border: 1px solid var(--border2);
+      }
+      .user-stat {
+        flex: 1;
+        text-align: center;
+      }
+      .user-stat-val {
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--text);
+        font-family: "Playfair Display", serif;
+      }
+      .user-stat-label {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .user-logout-modal-btn {
+        width: 100%;
+        padding: 14px;
+        background: transparent;
+        border: 1.5px solid #dc2626;
+        border-radius: 12px;
+        color: #dc2626;
+        font-weight: 800;
+        font-size: 15px;
+        font-family: "Nunito", sans-serif;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .user-logout-modal-btn:hover {
+        background: #fef2f2;
+      }
+      [data-theme="dark"] .user-logout-modal-btn:hover {
+        background: #3a0a0a;
+      }
+
       .hamburger {
         display: none;
         flex-direction: column;
@@ -1874,8 +2257,6 @@
       .hamburger.open span:nth-child(3) {
         transform: translateY(-7.5px) rotate(-45deg);
       }
-
-      /* Mobile nav drawer */
       .mobile-nav-drawer {
         display: none;
         position: fixed;
@@ -1944,6 +2325,18 @@
         opacity: 0.9;
         background: linear-gradient(135deg, #ff6b00, #ff9d00) !important;
       }
+
+      /* ── MOBILE LOGOUT ITEMS ── */
+      .mobile-nav-logout {
+        background: rgba(220, 38, 38, 0.06) !important;
+        color: #dc2626 !important;
+        border: 1px solid rgba(220, 38, 38, 0.15);
+      }
+      .mobile-nav-logout:hover {
+        background: rgba(220, 38, 38, 0.12) !important;
+        color: #b91c1c !important;
+      }
+
       .mobile-overlay {
         display: none;
         position: fixed;
@@ -1956,9 +2349,26 @@
         display: block;
       }
 
-      /* =============================================
-         LARGE DESKTOP  ≥ 1400px
-      ============================================= */
+      @media (max-width: 900px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+        .site-footer {
+          padding: 40px 24px 24px;
+        }
+      }
+      @media (max-width: 600px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+      }
       @media (min-width: 1400px) {
         .section {
           padding: 64px 80px;
@@ -1983,10 +2393,6 @@
           padding: 0 60px 100px;
         }
       }
-
-      /* =============================================
-         TABLET LANDSCAPE  900px – 1199px
-      ============================================= */
       @media (max-width: 1199px) {
         nav {
           padding: 0 32px;
@@ -2028,12 +2434,7 @@
           padding: 32px;
         }
       }
-
-      /* =============================================
-         TABLET PORTRAIT  600px – 899px
-      ============================================= */
       @media (max-width: 899px) {
-        /* Nav — hide text links, show hamburger */
         nav {
           padding: 0 20px;
           height: 60px;
@@ -2050,8 +2451,6 @@
         .hamburger {
           display: flex;
         }
-
-        /* Hero */
         .hero {
           height: 380px;
         }
@@ -2067,16 +2466,12 @@
         .search-bar {
           max-width: 100%;
         }
-
-        /* Sections */
         .section {
           padding: 36px 20px;
         }
         .section-title {
           font-size: 24px;
         }
-
-        /* Grids */
         .cat-grid {
           grid-template-columns: repeat(2, 1fr);
           gap: 14px;
@@ -2088,8 +2483,6 @@
           grid-template-columns: repeat(2, 1fr);
           gap: 16px;
         }
-
-        /* Detail */
         .detail-wrap {
           padding: 0 20px 60px;
         }
@@ -2113,8 +2506,6 @@
           gap: 20px;
           flex-wrap: wrap;
         }
-
-        /* Modal */
         .modal {
           padding: 28px 22px;
           border-radius: 18px;
@@ -2126,20 +2517,13 @@
         .modal-title {
           font-size: 20px;
         }
-
-        /* Rating */
         .rating-summary {
           flex-direction: column;
           align-items: flex-start;
           gap: 16px;
         }
       }
-
-      /* =============================================
-         MOBILE  ≤ 599px
-      ============================================= */
       @media (max-width: 599px) {
-        /* Nav */
         nav {
           padding: 0 16px;
         }
@@ -2151,8 +2535,6 @@
           height: 32px;
           font-size: 16px;
         }
-
-        /* Hero */
         .hero {
           height: 300px;
         }
@@ -2175,8 +2557,6 @@
           padding: 12px 18px;
           font-size: 14px;
         }
-
-        /* Sections */
         .section {
           padding: 28px 16px;
         }
@@ -2188,16 +2568,6 @@
           align-items: flex-start;
           gap: 10px;
         }
-        .section-heading {
-          gap: 10px;
-        }
-        .section-icon {
-          width: 38px;
-          height: 38px;
-          font-size: 18px;
-        }
-
-        /* Grids — single column on mobile */
         .cat-grid {
           grid-template-columns: 1fr 1fr;
           gap: 10px;
@@ -2219,8 +2589,6 @@
         .recipe-img {
           height: 200px;
         }
-
-        /* Detail */
         .detail-wrap {
           padding: 0 16px 50px;
         }
@@ -2255,9 +2623,6 @@
         .meta-item-label {
           font-size: 11px;
         }
-        .detail-cols {
-          gap: 16px;
-        }
         .ingredients-box {
           padding: 20px 16px;
         }
@@ -2271,8 +2636,6 @@
         .step-text {
           font-size: 14px;
         }
-
-        /* Buttons in meta bar */
         .add-fav-btn,
         .edit-recipe-btn {
           padding: 10px 16px;
@@ -2282,8 +2645,6 @@
           padding: 10px 16px;
           font-size: 13px;
         }
-
-        /* Modal */
         .modal {
           padding: 22px 18px;
           border-radius: 16px;
@@ -2303,8 +2664,6 @@
           padding: 28px 20px;
           border-radius: 18px;
         }
-
-        /* Filters */
         .filters {
           gap: 8px;
         }
@@ -2315,8 +2674,6 @@
           padding: 9px 14px;
           font-size: 13px;
         }
-
-        /* Rating */
         .rating-section {
           padding: 20px 16px;
         }
@@ -2330,13 +2687,9 @@
         .star-input span {
           font-size: 24px;
         }
-
-        /* Review cards */
         .review-card {
           padding: 14px 16px;
         }
-
-        /* Video */
         .video-play-btn {
           width: 60px;
           height: 60px;
@@ -2344,8 +2697,6 @@
         .video-play-label {
           font-size: 13px;
         }
-
-        /* Footer */
         .site-footer {
           padding: 36px 16px 20px;
         }
@@ -2355,10 +2706,6 @@
           justify-content: center;
         }
       }
-
-      /* =============================================
-         VERY SMALL  ≤ 380px
-      ============================================= */
       @media (max-width: 380px) {
         .hero {
           height: 260px;
@@ -2389,7 +2736,9 @@
     <nav>
       <a class="logo" id="logo-btn">
         <div class="logo-icon">🍽️</div>
-        <div class="logo-text">Chef à la <span>Maison</span></div>
+        <div class="logo-text" id="site-name-display">
+          Chef à la <span id="site-name-accent">Maison</span>
+        </div>
       </a>
       <div class="nav-links">
         <button id="nav-home" class="nav-btn active">Accueil</button>
@@ -2399,20 +2748,23 @@
             >0</span
           >
         </button>
-
         <div class="nav-divider"></div>
-
-        <!-- Bouton Ajouter — icône + uniquement -->
+        <!-- Admin indicator -->
+        <button class="admin-indicator" id="admin-nav-indicator">
+          <span class="admin-dot"></span> Admin
+        </button>
+        <!-- Admin logout (nav, visible when admin logged in) -->
+        <button class="admin-nav-logout-btn" id="admin-nav-logout-btn">
+          🚪 Déco. admin
+        </button>
         <button
           id="add-recipe-btn"
           class="add-recipe-nav-btn"
           title="Ajouter une recette"
         >
-          +
-          <span class="add-tooltip">Ajouter une recette</span>
+          +<span class="add-tooltip">Ajouter une recette</span>
         </button>
-
-        <!-- Bouton Connexion — icône uniquement -->
+        <!-- User auth button (shows when NOT logged in, or shows avatar when logged in) -->
         <button
           id="user-auth-btn"
           class="user-auth-btn"
@@ -2420,8 +2772,14 @@
         >
           <span id="user-auth-icon">👤</span><span id="user-auth-label"></span>
         </button>
-
-        <!-- Bouton thème — icône uniquement -->
+        <!-- User logout button (visible only when user logged in) -->
+        <button
+          class="user-logout-btn"
+          id="user-logout-btn"
+          title="Se déconnecter"
+        >
+          🚪 Déconnexion
+        </button>
         <button
           id="theme-toggle-btn"
           class="theme-toggle"
@@ -2432,8 +2790,6 @@
           <span class="icon-tooltip" id="theme-tooltip">Mode sombre</span>
         </button>
       </div>
-
-      <!-- Hamburger visible uniquement mobile/tablette -->
       <button class="hamburger" id="hamburger-btn" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
@@ -2444,8 +2800,9 @@
       <button class="mobile-nav-item" id="m-nav-home">🏠 Accueil</button>
       <button class="mobile-nav-item" id="m-nav-recipes">📖 Recettes</button>
       <button class="mobile-nav-item" id="m-nav-favorites">
-        ♡ Favoris
-        <span id="m-fav-badge" class="fav-badge" style="display: none">0</span>
+        ♡ Favoris<span id="m-fav-badge" class="fav-badge" style="display: none"
+          >0</span
+        >
       </button>
       <div class="mobile-nav-divider"></div>
       <button class="mobile-nav-item mobile-nav-add" id="m-add-recipe-btn">
@@ -2454,6 +2811,22 @@
       <div class="mobile-nav-divider"></div>
       <button class="mobile-nav-item" id="m-user-auth-btn">
         👤 <span id="m-user-label">Connexion</span>
+      </button>
+      <!-- Mobile user logout (hidden until logged in) -->
+      <button
+        class="mobile-nav-item mobile-nav-logout"
+        id="m-user-logout-btn"
+        style="display: none"
+      >
+        🚪 Se déconnecter
+      </button>
+      <!-- Mobile admin logout (hidden until admin logged in) -->
+      <button
+        class="mobile-nav-item mobile-nav-logout"
+        id="m-admin-logout-btn"
+        style="display: none"
+      >
+        🔐 Déconnecter Admin
       </button>
       <button class="mobile-nav-item" id="m-theme-btn">
         🌙 <span id="m-theme-label">Mode sombre</span>
@@ -2465,6 +2838,7 @@
     <div id="page-home" class="page active">
       <div class="hero">
         <img
+          id="hero-img"
           src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=80"
           alt="cuisine"
           loading="lazy"
@@ -2672,7 +3046,11 @@
             >
               🍽️
             </div>
-            <div class="logo-text" style="color: #fff; font-size: 18px">
+            <div
+              class="logo-text"
+              style="color: #fff; font-size: 18px"
+              id="footer-site-name"
+            >
               Chef à la <span>Maison</span>
             </div>
           </div>
@@ -2681,10 +3059,10 @@
             avec passion par notre communauté de cuisiniers amateurs.
           </p>
           <div class="footer-social">
-            <a href="#" title="Instagram">📸</a>
-            <a href="#" title="Facebook">👥</a>
-            <a href="#" title="YouTube">▶️</a>
-            <a href="#" title="Pinterest">📌</a>
+            <a href="#" title="Instagram">📸</a
+            ><a href="#" title="Facebook">👥</a
+            ><a href="#" title="YouTube">▶️</a
+            ><a href="#" title="Pinterest">📌</a>
           </div>
         </div>
         <div class="footer-col">
@@ -2733,6 +3111,13 @@
             <button class="footer-admin-btn" id="admin-login-btn">
               🔐 Connexion Admin
             </button>
+            <!-- Footer admin logout button -->
+            <button
+              class="footer-admin-logout-btn"
+              id="footer-admin-logout-btn"
+            >
+              🚪 Se déconnecter (Admin)
+            </button>
             <div class="footer-admin-status" id="footer-admin-status">
               <div class="dot"></div>
               <span id="footer-admin-status-text">Non connecté</span>
@@ -2742,11 +3127,13 @@
       </div>
       <hr class="footer-divider" />
       <div class="footer-bottom">
-        <span>© 2025 Chef à la Maison · Fait avec ❤️ et 🧑‍🍳</span>
+        <span
+          >© 2025 <span id="footer-copyright-name">Chef à la Maison</span> ·
+          Fait avec ❤️ et 🧑‍🍳</span
+        >
         <div class="footer-bottom-links">
-          <a href="#">Mentions légales</a>
-          <a href="#">Confidentialité</a>
-          <a href="#">Contact</a>
+          <a href="#">Mentions légales</a><a href="#">Confidentialité</a
+          ><a href="#">Contact</a>
         </div>
       </div>
     </footer>
@@ -2759,8 +3146,8 @@
           <button class="modal-close" id="modal-close-btn">✕</button>
         </div>
         <div class="form-group">
-          <label class="form-label">Titre de la recette *</label>
-          <input
+          <label class="form-label">Titre de la recette *</label
+          ><input
             class="form-input"
             id="f-title"
             type="text"
@@ -2768,8 +3155,8 @@
           />
         </div>
         <div class="form-group">
-          <label class="form-label">Description *</label>
-          <textarea
+          <label class="form-label">Description *</label
+          ><textarea
             class="form-textarea"
             id="f-desc"
             placeholder="Décrivez votre recette en quelques mots..."
@@ -2777,8 +3164,8 @@
         </div>
         <div class="form-cols">
           <div class="form-group">
-            <label class="form-label">Catégorie *</label>
-            <select class="form-select" id="f-cat">
+            <label class="form-label">Catégorie *</label
+            ><select class="form-select" id="f-cat">
               <option value="">Choisir...</option>
               <option value="Entrées">Entrées</option>
               <option value="Plats">Plats</option>
@@ -2787,8 +3174,8 @@
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Difficulté</label>
-            <select class="form-select" id="f-diff">
+            <label class="form-label">Difficulté</label
+            ><select class="form-select" id="f-diff">
               <option value="Facile">Facile</option>
               <option value="Moyen">Moyen</option>
               <option value="Difficile">Difficile</option>
@@ -2797,8 +3184,8 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Temps total</label>
-            <input
+            <label class="form-label">Temps total</label
+            ><input
               class="form-input"
               id="f-time"
               type="text"
@@ -2806,8 +3193,8 @@
             />
           </div>
           <div class="form-group">
-            <label class="form-label">Préparation</label>
-            <input
+            <label class="form-label">Préparation</label
+            ><input
               class="form-input"
               id="f-prep"
               type="text"
@@ -2815,8 +3202,8 @@
             />
           </div>
           <div class="form-group">
-            <label class="form-label">Portions</label>
-            <input
+            <label class="form-label">Portions</label
+            ><input
               class="form-input"
               id="f-serv"
               type="text"
@@ -2825,18 +3212,17 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">URL de l'image</label>
-          <input
+          <label class="form-label">URL de l'image</label
+          ><input
             class="form-input"
             id="f-img"
             type="text"
             placeholder="https://..."
-          />
-          <img id="img-preview" class="img-preview" alt="Aperçu" />
+          /><img id="img-preview" class="img-preview" alt="Aperçu" />
         </div>
         <div class="form-group">
-          <label class="form-label">📺 Vidéo YouTube (optionnel)</label>
-          <input
+          <label class="form-label">📺 Vidéo YouTube (optionnel)</label
+          ><input
             class="form-input"
             id="f-yt"
             type="text"
@@ -2872,28 +3258,6 @@
       </div>
     </div>
 
-    <!-- MODAL VIDEO -->
-    <div class="overlay2" id="edit-video-overlay">
-      <div class="modal2">
-        <h3>🎬 Modifier la vidéo YouTube</h3>
-        <input
-          id="edit-video-input"
-          type="text"
-          placeholder="https://www.youtube.com/watch?v=..."
-        />
-        <div class="modal2-hint">
-          Collez le lien YouTube complet ou uniquement l'ID de la vidéo
-        </div>
-        <div class="modal2-error" id="edit-video-error">
-          ⚠️ Lien YouTube invalide.
-        </div>
-        <div class="modal2-actions">
-          <button class="btn-cancel" id="close-video-btn">Annuler</button>
-          <button class="btn-save" id="save-video-btn">✓ Enregistrer</button>
-        </div>
-      </div>
-    </div>
-
     <!-- MODAL SUPPRESSION -->
     <div class="overlay2" id="confirm-overlay" style="z-index: 1001">
       <div class="confirm-modal">
@@ -2902,13 +3266,15 @@
           Êtes-vous sûr de vouloir supprimer cette recette ?
         </p>
         <div class="confirm-actions">
-          <button class="btn-cancel" id="cancel-delete-btn">Annuler</button>
-          <button class="btn-confirm" id="confirm-delete-btn">Supprimer</button>
+          <button class="btn-cancel" id="cancel-delete-btn">Annuler</button
+          ><button class="btn-confirm" id="confirm-delete-btn">
+            Supprimer
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- MODAL AUTHENTIFICATION -->
+    <!-- MODAL AUTHENTIFICATION UTILISATEUR -->
     <div class="overlay2" id="auth-overlay" style="z-index: 1002">
       <div class="auth-modal">
         <div
@@ -2946,8 +3312,6 @@
           <button class="auth-tab active" id="tab-login">Connexion</button>
           <button class="auth-tab" id="tab-register">Inscription</button>
         </div>
-
-        <!-- FORMULAIRE CONNEXION -->
         <div id="login-form">
           <label class="auth-label">Email ou pseudo</label>
           <input
@@ -2982,14 +3346,13 @@
                 color: var(--text2);
                 cursor: pointer;
               "
-            >
-              <input
+              ><input
                 type="checkbox"
                 id="login-remember"
                 style="accent-color: #ff6b00"
               />
-              Se souvenir de moi
-            </label>
+              Se souvenir de moi</label
+            >
             <button
               id="forgot-link"
               style="
@@ -3034,8 +3397,6 @@
             </button>
           </p>
         </div>
-
-        <!-- FORMULAIRE INSCRIPTION -->
         <div id="register-form" style="display: none">
           <label class="auth-label">Nom d'utilisateur *</label>
           <input
@@ -3074,21 +3435,7 @@
           <button class="auth-submit" id="reg-submit-btn">
             Créer mon compte
           </button>
-          <p
-            style="
-              text-align: center;
-              margin-top: 14px;
-              font-size: 12px;
-              color: var(--text3);
-              line-height: 1.6;
-            "
-          >
-            En créant un compte vous acceptez nos conditions d'utilisation.<br />
-            Un <strong>email de vérification</strong> vous sera envoyé.
-          </p>
         </div>
-
-        <!-- FORMULAIRE MOT DE PASSE OUBLIÉ -->
         <div id="forgot-form" style="display: none">
           <div style="text-align: center; margin-bottom: 16px">
             <div style="font-size: 36px">🔐</div>
@@ -3147,13 +3494,463 @@
       </div>
     </div>
 
+    <!-- MODAL COMPTE UTILISATEUR (connecté) -->
+    <div class="overlay2" id="user-account-overlay" style="z-index: 1002">
+      <div class="user-account-modal">
+        <div
+          style="display: flex; justify-content: flex-end; margin-bottom: 8px"
+        >
+          <button
+            id="user-account-close"
+            style="
+              background: none;
+              border: none;
+              font-size: 22px;
+              cursor: pointer;
+              color: var(--text3);
+            "
+          >
+            ✕
+          </button>
+        </div>
+        <div class="user-avatar-large" id="modal-user-avatar">U</div>
+        <div class="user-account-name" id="modal-user-name">Utilisateur</div>
+        <div class="user-account-email" id="modal-user-email">
+          email@exemple.com
+        </div>
+        <div class="user-account-stats">
+          <div class="user-stat">
+            <div class="user-stat-val" id="modal-user-favs">0</div>
+            <div class="user-stat-label">Favoris</div>
+          </div>
+          <div class="user-stat">
+            <div class="user-stat-val" id="modal-user-recipes">0</div>
+            <div class="user-stat-label">Recettes</div>
+          </div>
+        </div>
+        <button class="user-logout-modal-btn" id="user-logout-modal-btn">
+          🚪 Se déconnecter
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL CONNEXION ADMIN -->
+    <div class="overlay2" id="admin-login-overlay" style="z-index: 1003">
+      <div class="admin-login-modal">
+        <div class="admin-lock-icon">🔐</div>
+        <div class="admin-login-title">Espace Administrateur</div>
+        <div class="admin-login-sub">
+          Saisissez le mot de passe administrateur pour accéder au panneau de
+          configuration.
+        </div>
+        <input
+          class="admin-pw-input"
+          id="admin-pw-input"
+          type="password"
+          placeholder="••••••••"
+          autocomplete="off"
+        />
+        <div class="admin-pw-hint">
+          Le mot de passe par défaut est <strong>admin123</strong> — changez-le
+          après connexion.
+        </div>
+        <div class="admin-pw-error" id="admin-pw-error">
+          ⚠️ Mot de passe incorrect. Réessayez.
+        </div>
+        <button class="admin-pw-submit" id="admin-pw-submit">
+          Accéder au panneau admin
+        </button>
+        <button class="admin-pw-cancel" id="admin-pw-cancel">Annuler</button>
+      </div>
+    </div>
+
+    <!-- MODAL PANNEAU ADMIN -->
+    <div class="overlay2" id="admin-panel-overlay" style="z-index: 1003">
+      <div class="admin-panel-modal">
+        <div class="admin-panel-header">
+          <div class="admin-panel-icon">⚙️</div>
+          <div>
+            <div class="admin-panel-title">Panneau d'administration</div>
+            <div class="admin-panel-subtitle">Personnalisation du site</div>
+          </div>
+          <span class="admin-badge-pill">Admin</span>
+          <button
+            id="admin-panel-close"
+            style="
+              background: none;
+              border: none;
+              font-size: 22px;
+              cursor: pointer;
+              color: var(--text3);
+              margin-left: 8px;
+              transition: color 0.2s;
+            "
+            onmouseover="this.style.color = '#dc2626'"
+            onmouseout="this.style.color = ''"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-label">🏷️ Nom du site</div>
+          <div class="admin-input-row">
+            <input
+              class="admin-input"
+              id="admin-site-name-input"
+              type="text"
+              placeholder="Chef à la Maison"
+              maxlength="40"
+            /><button class="admin-save-btn" id="admin-save-name-btn">
+              Enregistrer
+            </button>
+          </div>
+          <div class="admin-current-value">
+            Actuel : <strong id="admin-current-name">Chef à la Maison</strong>
+          </div>
+        </div>
+        <div class="admin-divider"></div>
+        <div class="admin-section">
+          <div class="admin-section-label">
+            🖼️ Photo du bandeau d'accueil (Hero)
+          </div>
+          <div class="admin-input-row">
+            <input
+              class="admin-input"
+              id="admin-hero-url-input"
+              type="text"
+              placeholder="https://images.unsplash.com/..."
+            /><button class="admin-save-btn" id="admin-save-hero-btn">
+              Appliquer
+            </button>
+          </div>
+          <div class="admin-current-value" style="margin-bottom: 6px">
+            Collez n'importe quelle URL d'image (Unsplash, etc.)
+          </div>
+          <img
+            id="admin-hero-preview"
+            class="admin-hero-preview"
+            alt="Aperçu hero"
+          />
+        </div>
+        <div class="admin-divider"></div>
+        <div class="admin-section">
+          <div class="admin-section-label">
+            🔑 Changer le mot de passe admin
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 10px;
+              margin-bottom: 8px;
+            "
+          >
+            <input
+              class="admin-input"
+              id="admin-new-pw1"
+              type="password"
+              placeholder="Nouveau mot de passe"
+            />
+            <input
+              class="admin-input"
+              id="admin-new-pw2"
+              type="password"
+              placeholder="Confirmer"
+            />
+          </div>
+          <button
+            class="admin-save-btn"
+            id="admin-save-pw-btn"
+            style="width: 100%"
+          >
+            Changer le mot de passe
+          </button>
+          <div
+            id="admin-pw-change-msg"
+            style="
+              display: none;
+              margin-top: 8px;
+              font-size: 13px;
+              font-weight: 700;
+              color: #16a34a;
+            "
+          ></div>
+        </div>
+        <div class="admin-divider"></div>
+        <button class="admin-logout-btn" id="admin-logout-btn">
+          🚪 Se déconnecter de l'espace admin
+        </button>
+      </div>
+    </div>
+
     <script>
-      /* ════════════════════════════════════════════════════
-       DB — IndexedDB wrapper (vraie base de données locale)
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         ADMIN — Système mot de passe
+      ════════════════════════════════ */
+      const ADMIN_PW_KEY = "cm_admin_pw";
+      const ADMIN_SESSION_KEY = "cm_admin_session";
+      const SITE_NAME_KEY = "cm_site_name";
+      const HERO_IMG_KEY = "cm_hero_img";
+
+      function getAdminPassword() {
+        return localStorage.getItem(ADMIN_PW_KEY) || "admin123";
+      }
+      function isAdminLoggedIn() {
+        return sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+      }
+      function setAdminSession(val) {
+        if (val) sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+        else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      }
+      function getSiteName() {
+        return localStorage.getItem(SITE_NAME_KEY) || "Chef à la Maison";
+      }
+      function getHeroImg() {
+        return (
+          localStorage.getItem(HERO_IMG_KEY) ||
+          "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=80"
+        );
+      }
+
+      function applySiteSettings() {
+        const name = getSiteName();
+        const heroUrl = getHeroImg();
+        const nameEl = document.getElementById("site-name-display");
+        if (nameEl) {
+          const words = name.split(" ");
+          if (words.length > 1) {
+            const last = words.pop();
+            nameEl.innerHTML =
+              words.join(" ") +
+              ' <span style="color:#ff6b00">' +
+              last +
+              "</span>";
+          } else nameEl.innerHTML = name;
+        }
+        const footerName = document.getElementById("footer-site-name");
+        if (footerName) {
+          const words = name.split(" ");
+          if (words.length > 1) {
+            const last = words.pop();
+            footerName.innerHTML =
+              words.join(" ") +
+              ' <span style="color:#ff6b00">' +
+              last +
+              "</span>";
+          } else footerName.textContent = name;
+        }
+        const copyrightName = document.getElementById("footer-copyright-name");
+        if (copyrightName) copyrightName.textContent = name;
+        const heroImg = document.getElementById("hero-img");
+        if (heroImg) heroImg.src = heroUrl;
+        document.title = name + " - Recettes";
+      }
+
+      function updateAdminUI() {
+        const isAdmin = isAdminLoggedIn();
+        const btn = document.getElementById("admin-login-btn");
+        const status = document.getElementById("footer-admin-status");
+        const statusText = document.getElementById("footer-admin-status-text");
+        const navIndicator = document.getElementById("admin-nav-indicator");
+        // NEW: logout buttons
+        const adminNavLogout = document.getElementById("admin-nav-logout-btn");
+        const footerAdminLogout = document.getElementById(
+          "footer-admin-logout-btn",
+        );
+        const mAdminLogout = document.getElementById("m-admin-logout-btn");
+
+        if (btn) {
+          if (isAdmin) {
+            btn.textContent = "⚙️ Panneau Admin";
+            btn.classList.add("admin-mode");
+          } else {
+            btn.textContent = "🔐 Connexion Admin";
+            btn.classList.remove("admin-mode");
+          }
+        }
+        if (status) status.classList.toggle("active-admin", isAdmin);
+        if (statusText)
+          statusText.textContent = isAdmin
+            ? "Connecté en tant qu'Admin"
+            : "Non connecté";
+        if (navIndicator) navIndicator.classList.toggle("visible", isAdmin);
+        // Show/hide logout buttons
+        if (adminNavLogout) adminNavLogout.classList.toggle("visible", isAdmin);
+        if (footerAdminLogout) {
+          footerAdminLogout.style.display = isAdmin ? "flex" : "none";
+          footerAdminLogout.classList.toggle("visible", isAdmin);
+        }
+        if (mAdminLogout)
+          mAdminLogout.style.display = isAdmin ? "flex" : "none";
+      }
+
+      function openAdminLoginModal() {
+        if (isAdminLoggedIn()) {
+          openAdminPanel();
+          return;
+        }
+        const overlay = document.getElementById("admin-login-overlay");
+        const input = document.getElementById("admin-pw-input");
+        const errEl = document.getElementById("admin-pw-error");
+        if (overlay) {
+          overlay.classList.add("open");
+          if (input) {
+            input.value = "";
+            input.focus();
+          }
+          if (errEl) errEl.style.display = "none";
+          document.body.style.overflow = "hidden";
+        }
+      }
+      function closeAdminLoginModal() {
+        document
+          .getElementById("admin-login-overlay")
+          ?.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function doAdminLogin() {
+        const input = document.getElementById("admin-pw-input");
+        const errEl = document.getElementById("admin-pw-error");
+        const pw = input?.value || "";
+        if (pw === getAdminPassword()) {
+          setAdminSession(true);
+          closeAdminLoginModal();
+          updateAdminUI();
+          showToast("🔐 Connecté en mode Admin !", "#dc2626");
+          setTimeout(openAdminPanel, 300);
+        } else {
+          if (errEl) {
+            errEl.style.display = "block";
+            errEl.style.animation = "none";
+            requestAnimationFrame(() => {
+              errEl.style.animation = "shake 0.3s ease";
+            });
+          }
+          if (input) {
+            input.value = "";
+            input.focus();
+          }
+        }
+      }
+
+      function openAdminPanel() {
+        if (!isAdminLoggedIn()) {
+          openAdminLoginModal();
+          return;
+        }
+        const overlay = document.getElementById("admin-panel-overlay");
+        if (!overlay) return;
+        const nameInput = document.getElementById("admin-site-name-input");
+        const heroInput = document.getElementById("admin-hero-url-input");
+        const currentNameEl = document.getElementById("admin-current-name");
+        const heroPreview = document.getElementById("admin-hero-preview");
+        const currentName = getSiteName();
+        const currentHero = getHeroImg();
+        if (nameInput) nameInput.value = currentName;
+        if (currentNameEl) currentNameEl.textContent = currentName;
+        if (heroInput) heroInput.value = currentHero;
+        if (heroPreview) {
+          heroPreview.src = currentHero;
+          heroPreview.style.display = "block";
+        }
+        const pw1 = document.getElementById("admin-new-pw1");
+        const pw2 = document.getElementById("admin-new-pw2");
+        const pwMsg = document.getElementById("admin-pw-change-msg");
+        if (pw1) pw1.value = "";
+        if (pw2) pw2.value = "";
+        if (pwMsg) pwMsg.style.display = "none";
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeAdminPanel() {
+        document
+          .getElementById("admin-panel-overlay")
+          ?.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function adminSaveName() {
+        const input = document.getElementById("admin-site-name-input");
+        const val = input?.value.trim();
+        if (!val) {
+          showToast("⚠️ Le nom ne peut pas être vide", "#dc2626");
+          return;
+        }
+        localStorage.setItem(SITE_NAME_KEY, val);
+        applySiteSettings();
+        const currentNameEl = document.getElementById("admin-current-name");
+        if (currentNameEl) currentNameEl.textContent = val;
+        showToast("✅ Nom du site mis à jour !", "#16a34a");
+      }
+
+      function adminSaveHero() {
+        const input = document.getElementById("admin-hero-url-input");
+        const preview = document.getElementById("admin-hero-preview");
+        const url = input?.value.trim();
+        if (!url) {
+          showToast("⚠️ Entrez une URL d'image", "#dc2626");
+          return;
+        }
+        const testImg = new Image();
+        testImg.onload = () => {
+          localStorage.setItem(HERO_IMG_KEY, url);
+          applySiteSettings();
+          if (preview) {
+            preview.src = url;
+            preview.style.display = "block";
+          }
+          showToast("✅ Photo du hero mise à jour !", "#16a34a");
+        };
+        testImg.onerror = () => {
+          showToast("⚠️ URL invalide ou image inaccessible", "#dc2626");
+        };
+        testImg.src = url;
+      }
+
+      function adminSavePassword() {
+        const pw1 = document.getElementById("admin-new-pw1")?.value;
+        const pw2 = document.getElementById("admin-new-pw2")?.value;
+        const msgEl = document.getElementById("admin-pw-change-msg");
+        if (!pw1 || pw1.length < 4) {
+          if (msgEl) {
+            msgEl.style.display = "block";
+            msgEl.style.color = "#dc2626";
+            msgEl.textContent = "⚠️ Minimum 4 caractères";
+          }
+          return;
+        }
+        if (pw1 !== pw2) {
+          if (msgEl) {
+            msgEl.style.display = "block";
+            msgEl.style.color = "#dc2626";
+            msgEl.textContent = "⚠️ Les mots de passe ne correspondent pas";
+          }
+          return;
+        }
+        localStorage.setItem(ADMIN_PW_KEY, pw1);
+        if (msgEl) {
+          msgEl.style.display = "block";
+          msgEl.style.color = "#16a34a";
+          msgEl.textContent = "✅ Mot de passe changé avec succès !";
+        }
+        document.getElementById("admin-new-pw1").value = "";
+        document.getElementById("admin-new-pw2").value = "";
+        showToast("🔑 Mot de passe admin mis à jour !", "#16a34a");
+      }
+
+      function adminLogout() {
+        setAdminSession(false);
+        closeAdminPanel();
+        updateAdminUI();
+        showToast("👋 Déconnecté de l'espace admin");
+      }
+
+      /* ════════════════════════════════
+         DB — IndexedDB
+      ════════════════════════════════ */
       const DB_NAME = "chefmaison_v2";
       const DB_VERSION = 1;
-
       function openDB() {
         return new Promise((resolve, reject) => {
           const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -3194,7 +3991,6 @@
           req.onerror = () => reject(req.error);
         });
       }
-
       const dbOps = {
         async get(store, key) {
           const db = await openDB();
@@ -3271,9 +4067,9 @@
         },
       };
 
-      /* ════════════════════════════════════════════════════
-       CRYPTO — Hash mot de passe (Web Crypto API)
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         CRYPTO
+      ════════════════════════════════ */
       async function hashPassword(password) {
         const salt = crypto.getRandomValues(new Uint8Array(16));
         const enc = new TextEncoder();
@@ -3297,7 +4093,6 @@
           .join("");
         return saltHex + ":" + hashHex;
       }
-
       async function verifyPassword(password, stored) {
         const [saltHex, hashHex] = stored.split(":");
         const salt = new Uint8Array(
@@ -3321,24 +4116,21 @@
           .join("");
         return testHex === hashHex;
       }
-
       function genId() {
         return crypto.randomUUID
           ? crypto.randomUUID()
           : Date.now().toString(36) + Math.random().toString(36).slice(2);
       }
 
-      /* ════════════════════════════════════════════════════
-       EMAIL — EmailJS (envoi d'email sans serveur)
-       Config : remplissez vos clés EmailJS ici
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         EMAIL
+      ════════════════════════════════ */
       const EMAILJS_CONFIG = {
         serviceId: localStorage.getItem("ejs_service") || "",
         templateId: localStorage.getItem("ejs_template") || "",
         publicKey: localStorage.getItem("ejs_pubkey") || "",
         adminEmail: localStorage.getItem("ejs_admin") || "",
       };
-
       async function sendEmail(to, subject, content, templateParams = {}) {
         if (!EMAILJS_CONFIG.serviceId || !EMAILJS_CONFIG.publicKey) {
           console.warn("EmailJS non configuré — email simulé:", {
@@ -3348,12 +4140,7 @@
           return { simulated: true };
         }
         try {
-          const params = {
-            to_email: to,
-            subject,
-            content,
-            ...templateParams,
-          };
+          const params = { to_email: to, subject, content, ...templateParams };
           const resp = await fetch(
             "https://api.emailjs.com/api/v1.0/email/send",
             {
@@ -3369,19 +4156,16 @@
           );
           return { ok: resp.ok };
         } catch (e) {
-          console.error("Email send failed:", e);
           return { error: e.message };
         }
       }
-
       async function sendVerificationEmail(user, token) {
         const verifyUrl =
           window.location.href.split("?")[0] + "?action=verify&token=" + token;
-        const html = `Bonjour ${user.username},\n\nCliquez sur ce lien pour activer votre compte :\n${verifyUrl}\n\nCe lien expire dans 24 heures.`;
         return sendEmail(
           user.email,
-          "✅ Activez votre compte Chef à la Maison",
-          html,
+          "✅ Activez votre compte " + getSiteName(),
+          `Bonjour ${user.username},\n\nCliquez ici : ${verifyUrl}`,
           {
             to_name: user.username,
             action_url: verifyUrl,
@@ -3389,29 +4173,26 @@
           },
         );
       }
-
       async function sendPasswordResetEmail(user, token) {
         const resetUrl =
           window.location.href.split("?")[0] + "?action=reset&token=" + token;
-        const html = `Bonjour ${user.username},\n\nRéinitialisez votre mot de passe :\n${resetUrl}\n\nCe lien expire dans 1 heure.`;
         return sendEmail(
           user.email,
           "🔐 Réinitialisation de votre mot de passe",
-          html,
+          `Bonjour ${user.username},\n\nRéinitialisez ici : ${resetUrl}`,
           {
             to_name: user.username,
             action_url: resetUrl,
-            action_label: "Réinitialiser mon mot de passe",
+            action_label: "Réinitialiser",
           },
         );
       }
 
-      /* ════════════════════════════════════════════════════
-       AUTH SERVICE
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         AUTH SERVICE
+      ════════════════════════════════ */
       const Auth = {
         SESSION_KEY: "cm_session",
-
         getSession() {
           try {
             return JSON.parse(localStorage.getItem(this.SESSION_KEY) || "null");
@@ -3425,7 +4206,6 @@
         clearSession() {
           localStorage.removeItem(this.SESSION_KEY);
         },
-
         async getCurrentUser() {
           const sess = this.getSession();
           if (!sess || new Date(sess.expiresAt) < new Date()) {
@@ -3434,9 +4214,7 @@
           }
           return dbOps.get("users", sess.userId);
         },
-
         async register(username, email, password) {
-          // Validation
           if (!username || username.length < 3)
             throw new Error("Pseudo trop court (min 3 caractères)");
           if (!email || !email.includes("@")) throw new Error("Email invalide");
@@ -3446,8 +4224,6 @@
             throw new Error(
               "Mot de passe doit contenir une majuscule et un chiffre",
             );
-
-          // Unicité
           const byEmail = await dbOps.getByIndex(
             "users",
             "email",
@@ -3460,7 +4236,6 @@
             username.toLowerCase().trim(),
           );
           if (byUsername) throw new Error("Ce pseudo est déjà pris");
-
           const id = genId();
           const hash = await hashPassword(password);
           const user = {
@@ -3476,8 +4251,6 @@
             isBanned: false,
           };
           await dbOps.put("users", user);
-
-          // Token de vérification (24h)
           const vToken = genId();
           await dbOps.put("tokens", {
             token: vToken,
@@ -3486,17 +4259,13 @@
             expiresAt: new Date(Date.now() + 86400000).toISOString(),
             used: false,
           });
-
-          // Envoyer email de vérification
           const emailResult = await sendVerificationEmail(user, vToken);
-
           return {
             user,
             verifyToken: vToken,
             emailSent: !emailResult.simulated,
           };
         },
-
         async verifyEmail(token) {
           const tok = await dbOps.get("tokens", token);
           if (
@@ -3504,31 +4273,14 @@
             tok.type !== "verify_email" ||
             tok.used ||
             new Date(tok.expiresAt) < new Date()
-          ) {
-            throw new Error(
-              "Lien invalide ou expiré. Demandez un nouveau lien.",
-            );
-          }
+          )
+            throw new Error("Lien invalide ou expiré.");
           const user = await dbOps.get("users", tok.userId);
           user.isVerified = true;
           await dbOps.put("users", user);
           await dbOps.put("tokens", { ...tok, used: true });
-
-          // Email de bienvenue
-          sendEmail(
-            user.email,
-            "🎉 Bienvenue sur Chef à la Maison !",
-            `Bienvenue ${user.username} ! Votre compte est activé.`,
-            {
-              to_name: user.username,
-              action_url: window.location.href.split("?")[0],
-              action_label: "Découvrir les recettes",
-            },
-          );
-
           return this._createSession(user, false);
         },
-
         async resendVerification(email) {
           const user = await dbOps.getByIndex(
             "users",
@@ -3546,35 +4298,26 @@
           });
           await sendVerificationEmail(user, vToken);
         },
-
         async login(identifier, password, rememberMe) {
           identifier = identifier.trim().toLowerCase();
           let user =
             (await dbOps.getByIndex("users", "email", identifier)) ||
             (await dbOps.getByIndex("users", "username", identifier));
-
           if (!user) throw new Error("Identifiants incorrects");
           if (user.isBanned) throw new Error("Compte suspendu");
-
           const valid = await verifyPassword(password, user.passwordHash);
           if (!valid) throw new Error("Identifiants incorrects");
-
           if (!user.isVerified) {
-            const err = new Error(
-              "Email non vérifié. Consultez votre boîte email.",
-            );
+            const err = new Error("Email non vérifié.");
             err.code = "EMAIL_NOT_VERIFIED";
             err.email = user.email;
             throw err;
           }
-
           user.loginCount = (user.loginCount || 0) + 1;
           user.lastLoginAt = new Date().toISOString();
           await dbOps.put("users", user);
-
           return this._createSession(user, rememberMe);
         },
-
         async _createSession(user, rememberMe) {
           const days = rememberMe ? 30 : 7;
           const sess = {
@@ -3596,11 +4339,9 @@
             },
           };
         },
-
         logout() {
           this.clearSession();
         },
-
         async forgotPassword(email) {
           const user = await dbOps.getByIndex(
             "users",
@@ -3619,53 +4360,32 @@
             await sendPasswordResetEmail(user, rToken);
           }
         },
-
         async resetPassword(token, newPassword) {
           if (
             newPassword.length < 8 ||
             !/[A-Z]/.test(newPassword) ||
             !/[0-9]/.test(newPassword)
-          ) {
-            throw new Error(
-              "Mot de passe doit contenir min 8 car., 1 majuscule et 1 chiffre",
-            );
-          }
+          )
+            throw new Error("Mot de passe trop faible");
           const tok = await dbOps.get("tokens", token);
           if (
             !tok ||
             tok.type !== "reset_password" ||
             tok.used ||
             new Date(tok.expiresAt) < new Date()
-          ) {
+          )
             throw new Error("Lien invalide ou expiré.");
-          }
           const user = await dbOps.get("users", tok.userId);
           user.passwordHash = await hashPassword(newPassword);
           await dbOps.put("users", user);
           await dbOps.put("tokens", { ...tok, used: true });
           this.clearSession();
         },
-
-        async changePassword(userId, currentPw, newPw) {
-          const user = await dbOps.get("users", userId);
-          const valid = await verifyPassword(currentPw, user.passwordHash);
-          if (!valid) throw new Error("Mot de passe actuel incorrect");
-          if (
-            newPw.length < 8 ||
-            !/[A-Z]/.test(newPw) ||
-            !/[0-9]/.test(newPw)
-          ) {
-            throw new Error("Nouveau mot de passe trop faible");
-          }
-          user.passwordHash = await hashPassword(newPw);
-          await dbOps.put("users", user);
-          this.clearSession();
-        },
       };
 
-      /* ════════════════════════════════════════════════════
-       RECETTES SERVICE
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         SERVICES
+      ════════════════════════════════ */
       const RecipeService = {
         async getAll(category, q) {
           let all = await dbOps.getAll("recipes");
@@ -3679,7 +4399,6 @@
                 r.description.toLowerCase().includes(lq),
             );
           }
-          // Enrichir avec ratings
           for (const r of all) {
             const revs = await dbOps.getAllByIndex("reviews", "recipeId", r.id);
             r.rating = revs.length
@@ -3695,7 +4414,6 @@
             (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
           );
         },
-
         async get(id) {
           const r = await dbOps.get("recipes", id);
           if (!r) return null;
@@ -3710,7 +4428,6 @@
             : null;
           return r;
         },
-
         async create(data, authorId, authorName) {
           const recipe = {
             ...data,
@@ -3724,7 +4441,6 @@
           const id = await dbOps.add("recipes", recipe);
           return this.get(id);
         },
-
         async update(id, data, userId, isAdmin) {
           const existing = await dbOps.get("recipes", id);
           if (!existing) throw new Error("Recette introuvable");
@@ -3739,25 +4455,23 @@
           await dbOps.put("recipes", updated);
           return this.get(id);
         },
-
         async delete(id, userId, isAdmin) {
           const existing = await dbOps.get("recipes", id);
           if (!existing) throw new Error("Recette introuvable");
           if (!isAdmin && existing.authorId !== userId)
             throw new Error("Non autorisé");
           await dbOps.delete("recipes", id);
-          // Supprimer favoris et avis liés
-          const favs = await dbOps.getAllByIndex("favorites", "userId", userId);
+          const favs = await dbOps.getAllByIndex(
+            "favorites",
+            "userId",
+            userId || "",
+          );
           for (const f of favs)
             if (f.recipeId === id) await dbOps.delete("favorites", f.key);
           const revs = await dbOps.getAllByIndex("reviews", "recipeId", id);
           for (const rv of revs) await dbOps.delete("reviews", rv.id);
         },
       };
-
-      /* ════════════════════════════════════════════════════
-       FAVORIS SERVICE
-    ════════════════════════════════════════════════════ */
       const FavService = {
         async getIds(userId) {
           const favs = await dbOps.getAllByIndex("favorites", "userId", userId);
@@ -3779,11 +4493,11 @@
             return true;
           }
         },
+        async countByUser(userId) {
+          const favs = await dbOps.getAllByIndex("favorites", "userId", userId);
+          return favs.length;
+        },
       };
-
-      /* ════════════════════════════════════════════════════
-       REVIEWS SERVICE
-    ════════════════════════════════════════════════════ */
       const ReviewService = {
         async getForRecipe(recipeId) {
           const revs = await dbOps.getAllByIndex(
@@ -3818,15 +4532,18 @@
           if (!isAdmin && rv.userId !== userId) throw new Error("Non autorisé");
           await dbOps.delete("reviews", reviewId);
         },
+        async countByUser(userId) {
+          const all = await dbOps.getAll("reviews");
+          return all.filter((r) => r.userId === userId).length;
+        },
       };
 
-      /* ════════════════════════════════════════════════════
-       SEED — données par défaut (si DB vide)
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         SEED
+      ════════════════════════════════ */
       async function seedIfEmpty() {
         const all = await dbOps.getAll("recipes");
         if (all.length > 0) return;
-
         const DEFAULT_RECIPES = [
           {
             title: "Salade César Classique",
@@ -4056,7 +4773,6 @@
             ],
           },
         ];
-
         for (const r of DEFAULT_RECIPES) {
           await dbOps.add("recipes", {
             ...r,
@@ -4068,12 +4784,11 @@
             updatedAt: new Date().toISOString(),
           });
         }
-        console.log("✅ DB seeded with", DEFAULT_RECIPES.length, "recipes");
       }
 
-      /* ════════════════════════════════════════════════════
-       ÉTAT GLOBAL
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         ÉTAT GLOBAL
+      ════════════════════════════════ */
       const DIFF_COLORS = {
         Facile: "#6ee7b7",
         Moyen: "#fcd34d",
@@ -4090,10 +4805,12 @@
       let pendingDeleteId = null;
       let currentEditId = null;
 
-      /* ════════════════════════════════════════════════════
-       INIT
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         INIT
+      ════════════════════════════════ */
       async function initApp() {
+        applySiteSettings();
+        updateAdminUI();
         await seedIfEmpty();
         currentUser = await Auth.getCurrentUser();
         if (currentUser) favorites = await FavService.getIds(currentUser.id);
@@ -4120,20 +4837,18 @@
         renderHomeGrid();
       }
 
-      /* ════════════════════════════════════════════════════
-       AUTH FUNCTIONS
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         AUTH FUNCTIONS
+      ════════════════════════════════ */
       async function doRegister() {
         const username = document.getElementById("reg-username").value.trim();
         const email = document.getElementById("reg-email").value.trim();
         const password = document.getElementById("reg-password").value;
         const errEl = document.getElementById("reg-error");
         errEl.style.display = "none";
-
         const btn = document.getElementById("reg-submit-btn");
         btn.disabled = true;
         btn.textContent = "Création...";
-
         try {
           const { verifyToken, emailSent } = await Auth.register(
             username,
@@ -4142,13 +4857,8 @@
           );
           document.getElementById("auth-overlay").classList.remove("open");
           document.body.style.overflow = "";
-
-          if (!emailSent) {
-            // EmailJS non configuré — afficher le lien directement
-            showVerificationModal(email, verifyToken, false);
-          } else {
-            showVerificationModal(email, null, true);
-          }
+          if (!emailSent) showVerificationModal(email, verifyToken, false);
+          else showVerificationModal(email, null, true);
         } catch (e) {
           errEl.textContent = e.message;
           errEl.style.display = "block";
@@ -4167,16 +4877,13 @@
           document.getElementById("login-remember")?.checked || false;
         const errEl = document.getElementById("login-error");
         errEl.style.display = "none";
-
         const btn = document.getElementById("login-submit-btn");
         btn.disabled = true;
         btn.textContent = "Connexion...";
-
         try {
           const { user } = await Auth.login(identifier, password, rememberMe);
           currentUser = user;
           favorites = await FavService.getIds(user.id);
-
           document.getElementById("auth-overlay").classList.remove("open");
           document.body.style.overflow = "";
           updateAuthUI();
@@ -4246,41 +4953,19 @@
         const msgEl = document.getElementById("forgot-message");
         if (msgEl) {
           msgEl.textContent =
-            "Si un compte existe avec cet email, un lien de réinitialisation a été envoyé.";
+            "Si un compte existe avec cet email, un lien a été envoyé.";
           msgEl.style.display = "block";
         }
       }
 
-      /* ════════════════════════════════════════════════════
-       MODALS VÉRIFICATION & RESET
-    ════════════════════════════════════════════════════ */
       function showVerificationModal(email, verifyToken, emailSent) {
         const overlay = document.createElement("div");
         overlay.className = "overlay2 open";
         overlay.style.zIndex = "1010";
-
         const directLinkHtml = verifyToken
-          ? `<div style="margin-top:14px;padding:12px 16px;background:rgba(255,107,0,.1);border-radius:10px;border:1.5px dashed #ff6b00">
-            <p style="font-size:12px;color:#ff6b00;font-weight:700;margin-bottom:8px">⚠️ EmailJS non configuré — utilisez ce lien pour activer votre compte :</p>
-            <button onclick="handleEmailVerification('${verifyToken}');this.closest('.overlay2').remove();document.body.style.overflow=''"
-              style="background:linear-gradient(135deg,#ff6b00,#ff9d00);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-weight:800;font-size:14px;font-family:Nunito,sans-serif;cursor:pointer;width:100%">
-              ✅ Activer mon compte maintenant
-            </button>
-          </div>`
-          : `<p style="font-size:12px;color:var(--text3);margin-top:14px">Pas reçu ? Vérifiez vos spams ou <button onclick="resendVerification('${email}');this.closest('.overlay2').remove();document.body.style.overflow=''" style="background:none;border:none;color:#ff6b00;font-weight:700;cursor:pointer;font-family:Nunito,sans-serif;font-size:12px">renvoyer</button></p>`;
-
-        overlay.innerHTML = `
-        <div class="confirm-modal" style="text-align:center;max-width:440px">
-          <div style="font-size:52px;margin-bottom:12px">📧</div>
-          <h3>Vérifiez votre email !</h3>
-          <p>Un email de vérification a été envoyé à<br><strong>${email}</strong><br><br>
-          Cliquez sur le lien dans l'email pour activer votre compte.</p>
-          ${directLinkHtml}
-          <button onclick="this.closest('.overlay2').remove();document.body.style.overflow=''"
-            style="margin-top:16px;background:var(--filter-bg);border:1.5px solid var(--border);border-radius:12px;padding:11px 24px;font-weight:800;font-size:14px;font-family:Nunito,sans-serif;cursor:pointer;color:var(--text2)">
-            Fermer
-          </button>
-        </div>`;
+          ? `<div style="margin-top:14px;padding:12px 16px;background:rgba(255,107,0,.1);border-radius:10px;border:1.5px dashed #ff6b00"><p style="font-size:12px;color:#ff6b00;font-weight:700;margin-bottom:8px">⚠️ EmailJS non configuré — utilisez ce lien :</p><button onclick="handleEmailVerification('${verifyToken}');this.closest('.overlay2').remove();document.body.style.overflow=''" style="background:linear-gradient(135deg,#ff6b00,#ff9d00);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-weight:800;font-size:14px;font-family:Nunito,sans-serif;cursor:pointer;width:100%">✅ Activer mon compte maintenant</button></div>`
+          : `<p style="font-size:12px;color:var(--text3);margin-top:14px">Pas reçu ? <button onclick="resendVerification('${email}');this.closest('.overlay2').remove();document.body.style.overflow=''" style="background:none;border:none;color:#ff6b00;font-weight:700;cursor:pointer;font-family:Nunito,sans-serif;font-size:12px">Renvoyer</button></p>`;
+        overlay.innerHTML = `<div class="confirm-modal" style="text-align:center;max-width:440px"><div style="font-size:52px;margin-bottom:12px">📧</div><h3>Vérifiez votre email !</h3><p>Un email a été envoyé à<br><strong>${email}</strong><br><br>Cliquez sur le lien pour activer votre compte.</p>${directLinkHtml}<button onclick="this.closest('.overlay2').remove();document.body.style.overflow=''" style="margin-top:16px;background:var(--filter-bg);border:1.5px solid var(--border);border-radius:12px;padding:11px 24px;font-weight:800;font-size:14px;font-family:Nunito,sans-serif;cursor:pointer;color:var(--text2)">Fermer</button></div>`;
         document.body.appendChild(overlay);
         document.body.style.overflow = "hidden";
       }
@@ -4290,19 +4975,7 @@
         overlay.id = "reset-pw-overlay";
         overlay.className = "overlay2 open";
         overlay.style.zIndex = "1010";
-        overlay.innerHTML = `
-        <div class="auth-modal">
-          <div style="text-align:center;margin-bottom:24px">
-            <div style="font-size:36px">🔐</div>
-            <h2 style="font-family:'Playfair Display',serif;font-size:22px;margin-top:8px;color:var(--text)">Nouveau mot de passe</h2>
-          </div>
-          <label class="auth-label">Nouveau mot de passe</label>
-          <input class="auth-field" id="new-password" type="password" placeholder="Min. 8 car. · 1 maj · 1 chiffre"/>
-          <label class="auth-label">Confirmer</label>
-          <input class="auth-field" id="confirm-password" type="password" placeholder="Répétez le mot de passe"/>
-          <div class="auth-error" id="reset-error" style="display:none"></div>
-          <button class="auth-submit" onclick="doResetPassword('${token}')">Réinitialiser</button>
-        </div>`;
+        overlay.innerHTML = `<div class="auth-modal"><div style="text-align:center;margin-bottom:24px"><div style="font-size:36px">🔐</div><h2 style="font-family:'Playfair Display',serif;font-size:22px;margin-top:8px;color:var(--text)">Nouveau mot de passe</h2></div><label class="auth-label">Nouveau mot de passe</label><input class="auth-field" id="new-password" type="password" placeholder="Min. 8 car. · 1 maj · 1 chiffre"/><label class="auth-label">Confirmer</label><input class="auth-field" id="confirm-password" type="password" placeholder="Répétez le mot de passe"/><div class="auth-error" id="reset-error" style="display:none"></div><button class="auth-submit" onclick="doResetPassword('${token}')">Réinitialiser</button></div>`;
         document.body.appendChild(overlay);
       }
 
@@ -4319,7 +4992,7 @@
           await Auth.resetPassword(token, pw);
           document.getElementById("reset-pw-overlay")?.remove();
           window.history.replaceState({}, "", window.location.pathname);
-          showToast("✅ Mot de passe réinitialisé ! Reconnectez-vous.");
+          showToast("✅ Mot de passe réinitialisé !");
           setTimeout(openAuthModal, 1000);
         } catch (e) {
           err.textContent = e.message;
@@ -4327,9 +5000,9 @@
         }
       }
 
-      /* ════════════════════════════════════════════════════
-       FAVORIS
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         FAVORIS
+      ════════════════════════════════ */
       async function toggleFav(id) {
         if (!currentUser) {
           showToast("🔐 Connectez-vous pour ajouter aux favoris", "#555");
@@ -4340,11 +5013,9 @@
           showToast("📧 Vérifiez votre email d'abord", "#ff6b00");
           return;
         }
-
         const added = await FavService.toggle(currentUser.id, id);
         if (added) favorites.push(id);
         else favorites = favorites.filter((f) => f !== id);
-
         updateFavBadge();
         document
           .querySelectorAll(`.fav-btn[data-id="${id}"]`)
@@ -4365,9 +5036,9 @@
           renderFavorites();
       }
 
-      /* ════════════════════════════════════════════════════
-       AVIS
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         AVIS
+      ════════════════════════════════ */
       async function submitReview(recipeId) {
         if (!currentUser) {
           openAuthModal();
@@ -4393,7 +5064,6 @@
           showToast("❌ " + e.message, "#dc2626");
         }
       }
-
       async function deleteReview(reviewId, recipeId) {
         try {
           await ReviewService.delete(
@@ -4413,9 +5083,9 @@
         }
       }
 
-      /* ════════════════════════════════════════════════════
-       RECETTES CRUD
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         RECETTES CRUD
+      ════════════════════════════════ */
       function extractYouTubeId(input) {
         if (!input) return null;
         input = input.trim();
@@ -4447,7 +5117,6 @@
         const steps = Array.from(document.querySelectorAll("#step-list input"))
           .map((i) => i.value.trim())
           .filter(Boolean);
-
         if (!title || !desc || !cat) {
           err.textContent = "⚠️ Remplissez titre, description et catégorie.";
           err.style.display = "block";
@@ -4468,7 +5137,6 @@
           err.style.display = "block";
           return;
         }
-
         const data = {
           title,
           description: desc,
@@ -4483,11 +5151,9 @@
           ingredients: ings,
           steps,
         };
-
         const btn = document.getElementById("submit-btn");
         btn.disabled = true;
         btn.textContent = "⏳ Publication...";
-
         try {
           let recipe;
           if (editId)
@@ -4503,11 +5169,9 @@
               currentUser.id,
               currentUser.username,
             );
-
           closeAddModal();
           showToast(editId ? "✅ Recette modifiée !" : "🎉 Recette publiée !");
           await loadAndRenderRecipes();
-          // Retrouver la recette mise à jour
           const updated = await RecipeService.get(recipe.id);
           openRecipe(updated);
         } catch (e) {
@@ -4535,8 +5199,8 @@
         try {
           await RecipeService.delete(
             pendingDeleteId,
-            currentUser.id,
-            currentUser.isAdmin,
+            currentUser?.id,
+            currentUser?.isAdmin || isAdminLoggedIn(),
           );
           recipes = recipes.filter((r) => r.id !== pendingDeleteId);
           favorites = favorites.filter((f) => f !== pendingDeleteId);
@@ -4551,9 +5215,9 @@
         pendingDeleteId = null;
       }
 
-      /* ════════════════════════════════════════════════════
-       NAVIGATION & RENDER
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         NAVIGATION & RENDER
+      ════════════════════════════════ */
       function showPage(name) {
         document
           .querySelectorAll(".page")
@@ -4574,30 +5238,69 @@
         const btn = document.getElementById("user-auth-btn");
         const icon = document.getElementById("user-auth-icon");
         const mLabel = document.getElementById("m-user-label");
+        // New logout buttons
+        const userLogoutBtn = document.getElementById("user-logout-btn");
+        const mUserLogout = document.getElementById("m-user-logout-btn");
+
         if (currentUser) {
           btn.classList.add("logged-in");
           icon.textContent =
             currentUser.avatarLetter ||
             currentUser.username.charAt(0).toUpperCase();
-          btn.title = currentUser.username + " — cliquer pour se déconnecter";
-          if (mLabel)
-            mLabel.textContent = currentUser.username + " (se déconnecter)";
+          btn.title = currentUser.username + " — voir mon compte";
+          if (mLabel) mLabel.textContent = currentUser.username;
+          // Show logout button
+          if (userLogoutBtn) userLogoutBtn.classList.add("visible");
+          if (mUserLogout) mUserLogout.style.display = "flex";
         } else {
           btn.classList.remove("logged-in");
           icon.textContent = "👤";
           btn.title = "Connexion / Inscription";
           if (mLabel) mLabel.textContent = "Connexion";
+          // Hide logout button
+          if (userLogoutBtn) userLogoutBtn.classList.remove("visible");
+          if (mUserLogout) mUserLogout.style.display = "none";
         }
       }
 
       function openAuthModal() {
         if (currentUser) {
-          doLogout();
+          // Open account modal instead of directly logging out
+          openUserAccountModal();
           return;
         }
         document.getElementById("auth-overlay").classList.add("open");
         document.body.style.overflow = "hidden";
         showLoginForm();
+      }
+
+      async function openUserAccountModal() {
+        if (!currentUser) return;
+        const overlay = document.getElementById("user-account-overlay");
+        // Populate modal
+        document.getElementById("modal-user-avatar").textContent =
+          currentUser.avatarLetter ||
+          currentUser.username.charAt(0).toUpperCase();
+        document.getElementById("modal-user-name").textContent =
+          currentUser.username;
+        document.getElementById("modal-user-email").textContent =
+          currentUser.email || "";
+        // Stats
+        const favCount = favorites.length;
+        const recipeCount = (await dbOps.getAll("recipes")).filter(
+          (r) => r.authorId === currentUser.id,
+        ).length;
+        document.getElementById("modal-user-favs").textContent = favCount;
+        document.getElementById("modal-user-recipes").textContent = recipeCount;
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeUserAccountModal() {
+        document
+          .getElementById("user-account-overlay")
+          .classList.remove("open");
+        document.body.style.overflow = "";
       }
 
       function showLoginForm() {
@@ -4655,9 +5358,9 @@
         return s;
       }
 
-      /* ════════════════════════════════════════════════════
-       CARTES RECETTES
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         CARTES
+      ════════════════════════════════ */
       function createCard(r, container) {
         const isFav = favorites.includes(r.id);
         const card = document.createElement("div");
@@ -4677,22 +5380,7 @@
         const communityBadge = r.isCommunity
           ? `<span class="user-badge">👤</span>`
           : "";
-
-        card.innerHTML = `
-        <div class="recipe-img">
-          <img src="${img}" alt="${r.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80'">
-          <span class="badge badge-diff" style="background:${diffColor};color:#1a1a1a">${r.difficulty}</span>
-          <span class="badge badge-cat">${r.category}</span>${videoInd}
-        </div>
-        <div class="recipe-body">
-          <div class="recipe-header">
-            <div class="recipe-title">${r.title}${communityBadge}</div>
-            <button class="fav-btn ${isFav ? "active" : ""}" data-id="${r.id}">${isFav ? "♥" : "♡"}</button>
-          </div>
-          <p class="recipe-desc">${r.description}</p>
-          ${ratingMini}
-          <div class="recipe-meta"><span>🕐 ${r.time || "—"}</span><span>👥 ${r.servings || "—"}</span></div>
-        </div>`;
+        card.innerHTML = `<div class="recipe-img"><img src="${img}" alt="${r.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80'"><span class="badge badge-diff" style="background:${diffColor};color:#1a1a1a">${r.difficulty}</span><span class="badge badge-cat">${r.category}</span>${videoInd}</div><div class="recipe-body"><div class="recipe-header"><div class="recipe-title">${r.title}${communityBadge}</div><button class="fav-btn ${isFav ? "active" : ""}" data-id="${r.id}">${isFav ? "♥" : "♡"}</button></div><p class="recipe-desc">${r.description}</p>${ratingMini}<div class="recipe-meta"><span>🕐 ${r.time || "—"}</span><span>👥 ${r.servings || "—"}</span></div></div>`;
         card.querySelector(".fav-btn").addEventListener("click", (e) => {
           e.stopPropagation();
           toggleFav(r.id);
@@ -4753,26 +5441,15 @@
         count.textContent = `${favRecipes.length} recette${favRecipes.length !== 1 ? "s" : ""} sauvegardée${favRecipes.length !== 1 ? "s" : ""}`;
       }
 
-      /* ════════════════════════════════════════════════════
-       DÉTAIL RECETTE
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         DÉTAIL RECETTE
+      ════════════════════════════════ */
       function buildVideoSection(r) {
         const ytId = r.youtubeId || r.youtube_id;
         if (!ytId) return "";
         const thumb = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
         const ytUrl = `https://www.youtube.com/watch?v=${ytId}`;
-        return `<div class="video-section"><div class="box-title">▶ Vidéo de la recette</div>
-        <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none">
-          <div class="video-thumb-wrap">
-            <img src="${thumb}" alt="Vidéo" onerror="this.style.opacity='.3'"/>
-            <div class="video-play-overlay">
-              <div class="video-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-              <div class="video-play-label">▶ Regarder sur YouTube</div>
-              <div class="video-play-sub">S'ouvre dans un nouvel onglet</div>
-            </div>
-            <div class="yt-corner-badge">YouTube</div>
-          </div>
-        </a></div>`;
+        return `<div class="video-section"><div class="box-title">▶ Vidéo de la recette</div><a href="${ytUrl}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none"><div class="video-thumb-wrap"><img src="${thumb}" alt="Vidéo" onerror="this.style.opacity='.3'"/><div class="video-play-overlay"><div class="video-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="video-play-label">▶ Regarder sur YouTube</div><div class="video-play-sub">S'ouvre dans un nouvel onglet</div></div><div class="yt-corner-badge">YouTube</div></div></a></div>`;
       }
 
       async function buildRatingSection(r) {
@@ -4788,7 +5465,6 @@
             return `<div class="rating-bar-row"><span style="width:14px;text-align:right">${star}</span><span style="color:#f59e0b">★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:${pct}%"></div></div><span style="width:32px">${pct}%</span></div>`;
           })
           .join("");
-
         const alreadyReviewed =
           currentUser && reviewsList.find((rv) => rv.userId === currentUser.id);
         const addForm = !currentUser
@@ -4797,35 +5473,19 @@
             ? `<div class="login-prompt">Vérifiez votre email pour laisser un avis 📧</div>`
             : alreadyReviewed
               ? `<div class="login-prompt" style="text-align:left">✅ Vous avez déjà laissé un avis.</div>`
-              : `<div class="add-rating-form"><h4>Votre avis</h4>
-              <div class="star-input" id="star-input"><span data-s="1">★</span><span data-s="2">★</span><span data-s="3">★</span><span data-s="4">★</span><span data-s="5">★</span></div>
-              <textarea class="rating-textarea" id="review-text" placeholder="Partagez votre expérience..."></textarea>
-              <button class="submit-rating-btn" id="submit-review-btn">📝 Publier mon avis</button></div>`;
-
+              : `<div class="add-rating-form"><h4>Votre avis</h4><div class="star-input" id="star-input"><span data-s="1">★</span><span data-s="2">★</span><span data-s="3">★</span><span data-s="4">★</span><span data-s="5">★</span></div><textarea class="rating-textarea" id="review-text" placeholder="Partagez votre expérience..."></textarea><button class="submit-rating-btn" id="submit-review-btn">📝 Publier mon avis</button></div>`;
         const reviewsHTML = reviewsList.length
           ? reviewsList
               .map((rv) => {
                 const canDel =
-                  currentUser?.isAdmin || currentUser?.id === rv.userId;
-                return `<div class="review-card">
-              <div class="review-header">
-                <div><span class="review-author">👤 ${rv.username}</span><span class="review-date"> · ${new Date(rv.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</span></div>
-                ${canDel ? `<button class="delete-review-btn" data-rid="${rv.id}" data-recid="${r.id}">🗑</button>` : ""}
-              </div>
-              <div class="review-stars">${starsHTML(rv.stars)}</div>
-              <div class="review-text">${rv.text || ""}</div>
-            </div>`;
+                  currentUser?.isAdmin ||
+                  currentUser?.id === rv.userId ||
+                  isAdminLoggedIn();
+                return `<div class="review-card"><div class="review-header"><div><span class="review-author">👤 ${rv.username}</span><span class="review-date"> · ${new Date(rv.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</span></div>${canDel ? `<button class="delete-review-btn" data-rid="${rv.id}" data-recid="${r.id}">🗑</button>` : ""}</div><div class="review-stars">${starsHTML(rv.stars)}</div><div class="review-text">${rv.text || ""}</div></div>`;
               })
               .join("")
           : `<p style="color:var(--text3);font-size:14px">Aucun avis pour l'instant. Soyez le premier !</p>`;
-
-        return `<div class="rating-section"><div class="box-title">⭐ Avis & Notes</div>
-        <div class="rating-summary">
-          <div class="rating-big"><div class="rating-big-num">${avg || "—"}</div><div class="rating-big-stars">${avg ? starsHTML(avg) : "☆☆☆☆☆"}</div><div class="rating-big-count">${total} avis</div></div>
-          <div class="rating-bars">${dist}</div>
-        </div>
-        ${addForm}
-        <div class="reviews-list" id="reviews-list">${reviewsHTML}</div></div>`;
+        return `<div class="rating-section"><div class="box-title">⭐ Avis & Notes</div><div class="rating-summary"><div class="rating-big"><div class="rating-big-num">${avg || "—"}</div><div class="rating-big-stars">${avg ? starsHTML(avg) : "☆☆☆☆☆"}</div><div class="rating-big-count">${total} avis</div></div><div class="rating-bars">${dist}</div></div>${addForm}<div class="reviews-list" id="reviews-list">${reviewsHTML}</div></div>`;
       }
 
       async function openRecipe(r) {
@@ -4841,57 +5501,21 @@
         const diffColor = DIFF_COLORS[r.difficulty] || "#6ee7b7";
         const canEdit =
           currentUser?.isAdmin ||
-          (currentUser?.id && currentUser.id === r.authorId);
+          (currentUser?.id && currentUser.id === r.authorId) ||
+          isAdminLoggedIn();
         const rInfo = r.rating;
         const ratingBadge = rInfo
           ? `<span class="badge" style="position:static;background:rgba(255,255,255,.9);color:#f59e0b">⭐ ${rInfo.avg}</span>`
           : "";
-
         const adminBtns = canEdit
           ? `<div style="display:flex;gap:10px"><button class="edit-recipe-btn" id="detail-edit-btn">✎ Modifier</button><button id="detail-fav-btn" data-id="${r.id}" class="add-fav-btn ${isFav ? "active" : ""}">${isFav ? "♥" : "♡"} ${isFav ? "Retirer" : "Ajouter aux favoris"}</button></div>`
           : `<div style="display:flex;gap:10px"><button id="detail-fav-btn" data-id="${r.id}" class="add-fav-btn ${isFav ? "active" : ""}">${isFav ? "♥" : "♡"} ${isFav ? "Retirer" : "Ajouter aux favoris"}</button></div>`;
         const deleteBtn = canEdit
           ? `<div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="delete-recipe-btn" id="detail-delete-btn">🗑️ Supprimer cette recette</button></div>`
           : "";
-
         showPage("recipe");
-        document.getElementById("detail-content").innerHTML = `
-        <div class="detail-hero">
-          <img src="${img}" alt="${r.title}" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80'">
-          <div class="detail-hero-info">
-            <div class="detail-badges">
-              <span class="badge" style="background:${diffColor};color:#1a1a1a;position:static">🔥 ${r.difficulty}</span>
-              <span class="badge badge-cat" style="position:static">${r.category}</span>${ratingBadge}
-              ${r.isCommunity ? '<span class="badge" style="position:static;background:rgba(255,255,255,.9);color:#ff6b00">👤 Communauté</span>' : ""}
-            </div>
-            <div class="detail-title">${r.title}</div>
-          </div>
-        </div>
-        <div class="meta-bar">
-          <div class="meta-bar-items">
-            <div><div class="meta-item-label">Préparation</div><div class="meta-item-value">🕐 ${r.prepTime || r.prep_time || "—"}</div></div>
-            <div><div class="meta-item-label">Cuisson</div><div class="meta-item-value">🕐 ${r.cookTime || r.cook_time || "—"}</div></div>
-            <div><div class="meta-item-label">Portions</div><div class="meta-item-value">👥 ${r.servings || "—"}</div></div>
-          </div>
-          ${adminBtns}
-        </div>
-        <p class="detail-desc">${r.description}</p>
-        ${buildVideoSection(r)}
-        <div class="detail-cols">
-          <div class="ingredients-box">
-            <div class="box-title">📋 Ingrédients</div>
-            ${(r.ingredients || []).map((ing) => `<div class="ingredient-item"><div class="ingredient-dot"></div>${ing}</div>`).join("")}
-          </div>
-          <div>
-            <div class="box-title" style="margin-bottom:20px">👨‍🍳 Préparation</div>
-            <div class="steps-list">
-              ${(r.steps || []).map((s, i) => `<div class="step-card fadeup"><div class="step-num">${i + 1}</div><div class="step-text">${s}</div></div>`).join("")}
-            </div>
-          </div>
-        </div>
-        <div id="rating-placeholder"><p style="color:var(--text3);text-align:center;padding:20px">⏳ Chargement des avis...</p></div>
-        ${deleteBtn}`;
-
+        document.getElementById("detail-content").innerHTML =
+          `<div class="detail-hero"><img src="${img}" alt="${r.title}" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80'"><div class="detail-hero-info"><div class="detail-badges"><span class="badge" style="background:${diffColor};color:#1a1a1a;position:static">🔥 ${r.difficulty}</span><span class="badge badge-cat" style="position:static">${r.category}</span>${ratingBadge}${r.isCommunity ? '<span class="badge" style="position:static;background:rgba(255,255,255,.9);color:#ff6b00">👤 Communauté</span>' : ""}</div><div class="detail-title">${r.title}</div></div></div><div class="meta-bar"><div class="meta-bar-items"><div><div class="meta-item-label">Préparation</div><div class="meta-item-value">🕐 ${r.prepTime || r.prep_time || "—"}</div></div><div><div class="meta-item-label">Cuisson</div><div class="meta-item-value">🕐 ${r.cookTime || r.cook_time || "—"}</div></div><div><div class="meta-item-label">Portions</div><div class="meta-item-value">👥 ${r.servings || "—"}</div></div></div>${adminBtns}</div><p class="detail-desc">${r.description}</p>${buildVideoSection(r)}<div class="detail-cols"><div class="ingredients-box"><div class="box-title">📋 Ingrédients</div>${(r.ingredients || []).map((ing) => `<div class="ingredient-item"><div class="ingredient-dot"></div>${ing}</div>`).join("")}</div><div><div class="box-title" style="margin-bottom:20px">👨‍🍳 Préparation</div><div class="steps-list">${(r.steps || []).map((s, i) => `<div class="step-card fadeup"><div class="step-num">${i + 1}</div><div class="step-text">${s}</div></div>`).join("")}</div></div></div><div id="rating-placeholder"><p style="color:var(--text3);text-align:center;padding:20px">⏳ Chargement des avis...</p></div>${deleteBtn}`;
         document
           .getElementById("detail-fav-btn")
           ?.addEventListener("click", () => toggleFav(r.id));
@@ -4901,11 +5525,9 @@
         document
           .getElementById("detail-delete-btn")
           ?.addEventListener("click", () => deleteRecipe(r.id));
-
         const ratingHTML = await buildRatingSection(r);
         const ph = document.getElementById("rating-placeholder");
         if (ph) ph.outerHTML = ratingHTML;
-
         document
           .getElementById("login-for-review-btn")
           ?.addEventListener("click", openAuthModal);
@@ -4944,16 +5566,16 @@
           );
       }
 
-      /* ════════════════════════════════════════════════════
-       MODAL AJOUT / ÉDITION
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         MODAL AJOUT / ÉDITION
+      ════════════════════════════════ */
       function openAddModal() {
-        if (!currentUser) {
+        if (!currentUser && !isAdminLoggedIn()) {
           showToast("🔐 Connectez-vous pour publier une recette", "#555");
           openAuthModal();
           return;
         }
-        if (!currentUser.isVerified) {
+        if (currentUser && !currentUser.isVerified && !isAdminLoggedIn()) {
           showToast("📧 Vérifiez votre email pour publier", "#ff6b00");
           return;
         }
@@ -5072,9 +5694,9 @@
         list.appendChild(item);
       }
 
-      /* ════════════════════════════════════════════════════
-       THÈME
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         THÈME
+      ════════════════════════════════ */
       function toggleTheme() {
         const isDark =
           document.documentElement.getAttribute("data-theme") === "dark";
@@ -5089,11 +5711,9 @@
         if (tt) tt.textContent = isDark ? "Mode sombre" : "Mode clair";
       }
 
-      function updateAdminUI() {}
-
-      /* ════════════════════════════════════════════════════
-       DOM READY — Attacher tous les événements
-    ════════════════════════════════════════════════════ */
+      /* ════════════════════════════════
+         DOM READY
+      ════════════════════════════════ */
       document.addEventListener("DOMContentLoaded", function () {
         // Nav desktop
         document
@@ -5117,9 +5737,39 @@
         document
           .getElementById("back-btn")
           .addEventListener("click", () => showPage(previousPage));
+        // User auth btn → open account modal if logged in, else open login
         document
           .getElementById("user-auth-btn")
           .addEventListener("click", openAuthModal);
+        // User logout btn (nav)
+        document
+          .getElementById("user-logout-btn")
+          ?.addEventListener("click", doLogout);
+        // Admin nav indicator click → open panel
+        document
+          .getElementById("admin-nav-indicator")
+          ?.addEventListener("click", openAdminPanel);
+        // Admin nav logout btn
+        document
+          .getElementById("admin-nav-logout-btn")
+          ?.addEventListener("click", adminLogout);
+
+        // User account modal
+        document
+          .getElementById("user-account-close")
+          ?.addEventListener("click", closeUserAccountModal);
+        document
+          .getElementById("user-logout-modal-btn")
+          ?.addEventListener("click", () => {
+            closeUserAccountModal();
+            doLogout();
+          });
+        document
+          .getElementById("user-account-overlay")
+          ?.addEventListener("click", (e) => {
+            if (e.target === document.getElementById("user-account-overlay"))
+              closeUserAccountModal();
+          });
 
         // Footer
         document
@@ -5146,11 +5796,72 @@
             loadAndRenderRecipes();
           }),
         );
+
+        // Admin footer button
         document
           .getElementById("admin-login-btn")
           ?.addEventListener("click", () => {
-            showToast("Connectez-vous avec votre compte admin 👤", "#555");
-            openAuthModal();
+            if (isAdminLoggedIn()) openAdminPanel();
+            else openAdminLoginModal();
+          });
+        // Footer admin logout
+        document
+          .getElementById("footer-admin-logout-btn")
+          ?.addEventListener("click", adminLogout);
+
+        // Admin login modal
+        const adminPwInput = document.getElementById("admin-pw-input");
+        document
+          .getElementById("admin-pw-submit")
+          ?.addEventListener("click", doAdminLogin);
+        document
+          .getElementById("admin-pw-cancel")
+          ?.addEventListener("click", closeAdminLoginModal);
+        adminPwInput?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") doAdminLogin();
+        });
+        document
+          .getElementById("admin-login-overlay")
+          ?.addEventListener("click", (e) => {
+            if (e.target === document.getElementById("admin-login-overlay"))
+              closeAdminLoginModal();
+          });
+
+        // Admin panel
+        document
+          .getElementById("admin-panel-close")
+          ?.addEventListener("click", closeAdminPanel);
+        document
+          .getElementById("admin-save-name-btn")
+          ?.addEventListener("click", adminSaveName);
+        document
+          .getElementById("admin-save-hero-btn")
+          ?.addEventListener("click", adminSaveHero);
+        document
+          .getElementById("admin-save-pw-btn")
+          ?.addEventListener("click", adminSavePassword);
+        document
+          .getElementById("admin-logout-btn")
+          ?.addEventListener("click", adminLogout);
+        document
+          .getElementById("admin-panel-overlay")
+          ?.addEventListener("click", (e) => {
+            if (e.target === document.getElementById("admin-panel-overlay"))
+              closeAdminPanel();
+          });
+        document
+          .getElementById("admin-hero-url-input")
+          ?.addEventListener("input", function () {
+            const preview = document.getElementById("admin-hero-preview");
+            if (this.value.trim()) {
+              preview.src = this.value.trim();
+              preview.style.display = "block";
+              preview.onerror = () => {
+                preview.style.display = "none";
+              };
+            } else {
+              preview.style.display = "none";
+            }
           });
 
         // Auth modal
@@ -5198,7 +5909,7 @@
           .getElementById("go-register-link")
           ?.addEventListener("click", showRegisterForm);
 
-        // Force du mot de passe
+        // Password strength
         document
           .getElementById("reg-password")
           ?.addEventListener("input", function () {
@@ -5251,7 +5962,7 @@
               document.getElementById("hero-search-btn").click();
           });
 
-        // Catégories
+        // Categories
         document.querySelectorAll(".cat-card[data-cat]").forEach((card) =>
           card.addEventListener("click", () => {
             currentFilter = card.dataset.cat;
@@ -5277,7 +5988,7 @@
             btn.addEventListener("click", () => showPage(btn.dataset.page)),
           );
 
-        // Filtres
+        // Filters
         document.querySelectorAll(".filter-btn").forEach((btn) =>
           btn.addEventListener("click", () => {
             currentFilter = btn.dataset.filter;
@@ -5295,7 +6006,7 @@
             loadAndRenderRecipes();
           });
 
-        // Modal recette
+        // Recipe modal
         document
           .getElementById("modal-close-btn")
           .addEventListener("click", closeAddModal);
@@ -5322,7 +6033,7 @@
           } else p.style.display = "none";
         });
 
-        // Modal suppression
+        // Delete modal
         document
           .getElementById("cancel-delete-btn")
           .addEventListener("click", () => {
@@ -5390,6 +6101,20 @@
             closeMobileDrawer();
             openAuthModal();
           });
+        // Mobile user logout
+        document
+          .getElementById("m-user-logout-btn")
+          ?.addEventListener("click", () => {
+            closeMobileDrawer();
+            doLogout();
+          });
+        // Mobile admin logout
+        document
+          .getElementById("m-admin-logout-btn")
+          ?.addEventListener("click", () => {
+            closeMobileDrawer();
+            adminLogout();
+          });
         document.getElementById("m-theme-btn").addEventListener("click", () => {
           closeMobileDrawer();
           toggleTheme();
@@ -5403,7 +6128,6 @@
             : "Mode sombre";
         });
 
-        // INIT
         initApp();
       });
     </script>
